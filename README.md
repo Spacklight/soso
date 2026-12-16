@@ -1,47 +1,35 @@
-# River Dee Hair Experts — Salon Website Concept
+# River Dee Hair Experts — Redesigned Salon Website Concept
 
-A mobile-first, luxury editorial website demonstration prepared by **MIYONI Technologies** for **River Dee Hair Experts** (City Mall, Kamuzu Procession Road, Lilongwe, Malawi).
+A contemporary, mobile-first website concept prepared by **MIYONI Technologies** for **River Dee Hair Experts** (City Mall, Kamuzu Procession Road, Area 6, Lilongwe, Malawi).
 
-> **Demonstration Notice:** This project is a customized frontend concept built strictly with static HTML5, CSS3, and Vanilla JavaScript for client review and direct GitHub Pages hosting. Unconfirmed phone numbers, email addresses, opening hours, social links, and service prices are intentionally left as clear placeholders.
+> **Demonstration Notice:** This static website is a customized concept presentation built with HTML5, CSS3, and Vanilla JavaScript. It incorporates River Dee Hair Experts' authentic salon photograph as its centerpiece and uses the publicly listed telephone number (`+265 884 30 96 82`), while avoiding unverified claims, invented prices, or fabricated social/email accounts.
 
 ---
 
 ## Included Files
 
-- `index.html` — Semantic HTML5 structure, SEO & Open Graph metadata, responsive navigation, services, hairstyle gallery + lightbox, location details, and appointment enquiry form.
-- `style.css` — Mobile-first CSS3 stylesheet featuring a black, warm beige, ivory, crisp white, and champagne gold palette with smooth transitions and accessible focus states.
-- `script.js` — Vanilla JavaScript for mobile menu toggling, active scroll states, gallery category filtering, accessible lightbox controls, enquiry form validation, and configurable WhatsApp integration.
-- `assets/images/` — Local optimized salon and hairstyle photography so the site loads reliably without external image hosts.
-- `CNAME` — Configured for custom domain `soso.de5.net`.
+- `index.html` — Semantic HTML5 layout featuring the authentic salon hero, About section, editable service cards (`Contact us for pricing.`), gallery + lightbox, location/call/WhatsApp controls, and demonstration appointment enquiry form.
+- `style.css` — Pure CSS3 styling in deep charcoal, black, warm cream, white, and subtle gold accents, built mobile-first.
+- `script.js` — Vanilla JavaScript for responsive mobile navigation, gallery filtering, accessible lightbox controls, WhatsApp availability confirmation, and enquiry form validation.
+- `assets/images/river-dee-authentic.jpg` — Authentic photograph of River Dee Hair Experts cropped directly from the supplied business image so both barber and client remain visible.
+- `assets/images/hero-salon.jpg` — Clearly labelled concept studio placeholder for future salon photography.
+- `CNAME` — Custom domain record (`soso.de5.net`).
 
 ---
 
-## Customizing for Live Launch
+## GitHub Pages Compatibility
 
-### 1. Updating Services & Pricing
-Open `index.html` and locate the `#services-grid` section. Each service is wrapped in an `<article class="service-card">` element:
-- Edit the heading, description, or image inside any card.
-- Replace `"Contact us for pricing"` with confirmed rates once finalized, or remove any `<article class="service-card">` block the salon does not offer.
-- Update the matching `<option>` items inside `<select id="requested-service">` in the Appointment Enquiry section.
+All stylesheet, script, and image paths use relative `./` references so the site works smoothly both at:
+- `https://spacklight.github.io/soso/`
+- Custom domain (`soso.de5.net` via `CNAME`)
 
-### 2. Updating Contact Details
-Open `index.html` and replace the marked placeholders inside the `#contact` section and `<footer>`:
-- Phone Number (`+265 [Insert Confirmed Salon Phone]`)
-- Email Address (`[Insert Confirmed Salon Email]`)
-- Opening Hours (`[Insert Confirmed Days & Hours]`)
-- Social Channels (`[Insert Confirmed Instagram / Facebook Links]`)
-
-### 3. Activating WhatsApp Enquiries
-Open `script.js` and update `SALON_CONFIG.whatsappNumber` near the top of the file with digits only (country code + number, e.g., `'265999000000'`). Once populated, the WhatsApp button automatically links to `https://wa.me/...`.
-
-### 4. Connecting a Real Enquiry Backend
-The current `#enquiry-form` runs client-side validation and displays an honest frontend preview confirmation. Before accepting live bookings, connect `<form id="enquiry-form">` to a static-friendly form endpoint (such as Formspree, Basin, or a custom API) or submit directly to the salon's WhatsApp Business line.
+To publish updates to GitHub Pages, commit `index.html`, `style.css`, `script.js`, `README.md`, `CNAME`, and `assets/` to the repository root (`main` branch).
 
 ---
 
-## Deploying to GitHub Pages
+## Customizing Before Launch
 
-1. Push `index.html`, `style.css`, `script.js`, `CNAME`, `README.md`, and the `assets/` folder to the root of a GitHub repository.
-2. In your GitHub repository, open **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch** and select `main` (root `/`).
-4. Verify the **Custom domain** field reads `soso.de5.net` (automatically read from `CNAME`) and enable **Enforce HTTPS** once DNS records resolve.
+1. **Services & Pricing:** Edit or remove `<article class="service-card">` blocks in `index.html` and matching `<option>` items in `#requested-service`.
+2. **Gallery:** Replace the concept placeholder slot with additional verified photographs from River Dee Hair Experts inside `assets/images/`.
+3. **Contact Details:** Add a confirmed email address or social media links inside `#contact` and `<footer>` once provided by the salon.
+4. **Enquiry Backend:** Connect `#enquiry-form` to a form service or booking backend before accepting live online bookings.

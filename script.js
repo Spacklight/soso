@@ -1,28 +1,27 @@
 /**
- * River Dee Hair Experts — Concept Demonstration Interactive Script
+ * River Dee Hair Experts — Redesigned Website Interactive Script
  * Prepared by MIYONI Technologies
  *
- * Pure Vanilla JavaScript (zero build tools or backend required).
+ * Pure Vanilla JavaScript (compatible with GitHub Pages subpath & custom domain).
  */
 
 (function () {
   'use strict';
 
   /**
-   * SALON CONFIGURATION
-   * Once River Dee Hair Experts confirms its official WhatsApp Business number,
-   * enter digits only with country code (e.g., '265999123456') below.
-   * Leave empty ('') while unconfirmed so no placeholder number is used.
+   * SALON CONFIGURATION & EDITABLE SERVICES
+   * Edit SALON_SERVICES below (or the matching HTML cards) to customize categories.
    */
   var SALON_CONFIG = {
-    whatsappNumber: '',
-    salonName: 'River Dee Hair Experts'
+    salonName: 'River Dee Hair Experts',
+    publicPhoneDisplay: '+265 884 30 96 82',
+    whatsappNumberDigits: '265884309682'
   };
 
   document.documentElement.classList.add('js-enabled');
 
   /* ------------------------------------------------------------------------
-     1. Header Scroll State & Active Navigation Highlight
+     1. Sticky Header Scroll State & Active Navigation Link
      ------------------------------------------------------------------------ */
   var siteHeader = document.getElementById('site-header');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.desktop-nav .nav-link'));
@@ -49,8 +48,7 @@
     }
 
     navLinks.forEach(function (link) {
-      var isMatch = link.getAttribute('href') === activeId;
-      link.classList.toggle('is-active', isMatch);
+      link.classList.toggle('is-active', link.getAttribute('href') === activeId);
     });
   }
 
@@ -115,7 +113,6 @@
       messageInput.value = optionalNote;
     }
 
-    // Ensure form is visible if confirmation state was previously open
     resetConfirmationView(false);
 
     if (enquirySection) {
@@ -136,15 +133,16 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Hairstyle Gallery Filtering & Lightbox Viewer
+     4. Gallery Filtering & Accessible Lightbox
      ------------------------------------------------------------------------ */
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-  var galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+  var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.gallery-card'));
+  var gallerySlots = Array.prototype.slice.call(document.querySelectorAll('.gallery-slot'));
   var activeFilter = 'all';
 
-  function getVisibleGalleryItems() {
-    return galleryItems.filter(function (item) {
-      return !item.hidden;
+  function getVisibleGalleryCards() {
+    return galleryCards.filter(function (card) {
+      return !card.hidden;
     });
   }
 
@@ -158,7 +156,7 @@
         other.setAttribute('aria-selected', String(selected));
       });
 
-      galleryItems.forEach(function (item) {
+      galleryCards.concat(gallerySlots).forEach(function (item) {
         var category = item.getAttribute('data-category');
         var shouldShow = activeFilter === 'all' || category === activeFilter;
         item.hidden = !shouldShow;
@@ -169,7 +167,6 @@
     });
   });
 
-  // Lightbox Elements
   var lightbox = document.getElementById('gallery-lightbox');
   var lightboxBackdrop = document.getElementById('lightbox-backdrop');
   var lightboxClose = document.getElementById('lightbox-close');
@@ -208,15 +205,13 @@
   function openLightbox(triggerItem) {
     if (!lightbox) return;
     lastFocusedTrigger = triggerItem;
-    currentVisibleList = getVisibleGalleryItems();
+    currentVisibleList = getVisibleGalleryCards();
     currentLightboxPos = Math.max(0, currentVisibleList.indexOf(triggerItem));
     renderLightboxItem(currentVisibleList[currentLightboxPos]);
 
     lightbox.hidden = false;
     document.body.classList.add('no-scroll');
-    if (lightboxClose) {
-      lightboxClose.focus();
-    }
+    if (lightboxClose) lightboxClose.focus();
   }
 
   function closeLightbox() {
@@ -235,9 +230,9 @@
     renderLightboxItem(currentVisibleList[currentLightboxPos]);
   }
 
-  galleryItems.forEach(function (item) {
-    item.addEventListener('click', function () {
-      openLightbox(item);
+  galleryCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      openLightbox(card);
     });
   });
 
@@ -257,12 +252,8 @@
     lightboxEnquire.addEventListener('click', function () {
       var activeItem = currentVisibleList[currentLightboxPos];
       var serviceName = activeItem ? activeItem.getAttribute('data-service') : '';
-      var styleTitle = activeItem ? activeItem.getAttribute('data-title') : '';
       closeLightbox();
-      routeToEnquiry(
-        serviceName,
-        styleTitle ? 'Interested in a look similar to: ' + styleTitle + '.' : ''
-      );
+      routeToEnquiry(serviceName, '');
     });
   }
 
@@ -276,55 +267,69 @@
         mobileToggle.focus();
       }
     } else if (lightbox && !lightbox.hidden) {
-      if (event.key === 'ArrowLeft') {
-        stepLightbox(-1);
-      } else if (event.key === 'ArrowRight') {
-        stepLightbox(1);
-      }
+      if (event.key === 'ArrowLeft') stepLightbox(-1);
+      if (event.key === 'ArrowRight') stepLightbox(1);
     }
   });
 
   /* ------------------------------------------------------------------------
-     5. WhatsApp Configuration Handler (Honest Demo Mode)
+     5. WhatsApp Enquiry (Requires Confirming WhatsApp Availability on Number)
      ------------------------------------------------------------------------ */
+  var whatsappConfirmCheck = document.getElementById('whatsapp-confirm-check');
   var whatsappBtn = document.getElementById('whatsapp-action-btn');
-  var whatsappNotice = document.getElementById('whatsapp-notice');
-  var whatsappStatusText = document.getElementById('whatsapp-status-text');
+  var whatsappFeedback = document.getElementById('whatsapp-feedback');
 
   function sanitizeDigits(value) {
     return String(value || '').replace(/\D/g, '');
   }
 
-  var configuredWhatsapp = sanitizeDigits(SALON_CONFIG.whatsappNumber);
-  if (configuredWhatsapp && whatsappBtn && whatsappStatusText) {
-    whatsappStatusText.textContent =
-      'Direct WhatsApp booking is active for ' + SALON_CONFIG.salonName + '.';
-    whatsappBtn.textContent = 'Chat on WhatsApp';
-  }
-
   if (whatsappBtn) {
     whatsappBtn.addEventListener('click', function () {
-      var activeNumber = sanitizeDigits(SALON_CONFIG.whatsappNumber);
-      if (activeNumber) {
-        var greeting = encodeURIComponent(
-          'Hello ' +
-            SALON_CONFIG.salonName +
-            ', I would like to enquire about a salon appointment.'
-        );
-        window.location.href = 'https://wa.me/' + activeNumber + '?text=' + greeting;
+      var confirmed = whatsappConfirmCheck && whatsappConfirmCheck.checked;
+      if (!confirmed) {
+        if (whatsappFeedback) {
+          whatsappFeedback.hidden = false;
+          whatsappFeedback.textContent =
+            'Please tick the confirmation box above once you have verified that ' +
+            SALON_CONFIG.publicPhoneDisplay +
+            ' is active on WhatsApp.';
+        }
+        if (whatsappConfirmCheck) whatsappConfirmCheck.focus();
         return;
       }
 
-      if (whatsappNotice) {
-        whatsappNotice.hidden = false;
-        whatsappNotice.textContent =
-          'Demonstration notice: No official WhatsApp number has been added yet. To enable live WhatsApp enquiries, set SALON_CONFIG.whatsappNumber in script.js once confirmed by River Dee Hair Experts.';
+      var selectedService =
+        serviceSelect && serviceSelect.value ? serviceSelect.value : 'an appointment';
+      var message =
+        'Hello ' +
+        SALON_CONFIG.salonName +
+        ', I would like to enquire about ' +
+        selectedService +
+        '.';
+      var waUrl =
+        'https://wa.me/' +
+        sanitizeDigits(SALON_CONFIG.whatsappNumberDigits) +
+        '?text=' +
+        encodeURIComponent(message);
+
+      if (whatsappFeedback) {
+        whatsappFeedback.hidden = false;
+        whatsappFeedback.textContent = 'Opening WhatsApp enquiry for ' + SALON_CONFIG.publicPhoneDisplay + '...';
+      }
+      window.location.href = waUrl;
+    });
+  }
+
+  if (whatsappConfirmCheck && whatsappFeedback) {
+    whatsappConfirmCheck.addEventListener('change', function () {
+      if (whatsappConfirmCheck.checked) {
+        whatsappFeedback.hidden = true;
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     6. Appointment Enquiry Form Validation & Demonstration Confirmation
+     6. Appointment Enquiry Form Validation & Demonstration Preview
      ------------------------------------------------------------------------ */
   var enquiryForm = document.getElementById('enquiry-form');
   var formConfirmation = document.getElementById('form-confirmation');
@@ -401,7 +406,7 @@
 
     var serviceVal = serviceSelect ? serviceSelect.value : '';
     if (!serviceVal) {
-      setFieldError(serviceSelect, 'error-service', 'Please choose a requested service.');
+      setFieldError(serviceSelect, 'error-service', 'Please select a requested service.');
       firstInvalid = firstInvalid || serviceSelect;
       isValid = false;
     } else {
@@ -434,9 +439,7 @@
     if (!enquiryForm || !formConfirmation) return;
     formConfirmation.hidden = true;
     enquiryForm.hidden = false;
-    if (clearInputs) {
-      enquiryForm.reset();
-    }
+    if (clearInputs) enquiryForm.reset();
   }
 
   if (enquiryForm) {
@@ -467,7 +470,10 @@
         appendSummaryRow(confirmationSummary, 'Phone Number', phoneInput.value.trim());
         appendSummaryRow(confirmationSummary, 'Requested Service', serviceSelect.value);
         appendSummaryRow(confirmationSummary, 'Preferred Date', dateInput.value);
-        var notes = messageInput && messageInput.value.trim() ? messageInput.value.trim() : 'None provided';
+        var notes =
+          messageInput && messageInput.value.trim()
+            ? messageInput.value.trim()
+            : 'None provided';
         appendSummaryRow(confirmationSummary, 'Notes', notes);
       }
 
@@ -487,7 +493,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Scroll Reveal & Dynamic Footer Year
+     7. Scroll Reveal & Dynamic Year
      ------------------------------------------------------------------------ */
   var yearEl = document.getElementById('current-year');
   if (yearEl) {
