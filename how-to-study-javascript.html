@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Study JavaScript</title>
+<style>
+  :root { --dark:#1f2937; --yellow:#f7df1e; --accent:#3b82f6; --light:#f3f4f6; --gray:#6b7280; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',Roboto,Arial,sans-serif; color:var(--dark); line-height:1.6; }
+  header { background:linear-gradient(135deg,#1f2937,#374151); color:#fff; text-align:center; padding:50px 20px; border-bottom:10px solid var(--yellow); }
+  header h1 { font-size:2.4rem; margin-bottom:12px; }
+  header p { font-size:1.1rem; opacity:.9; max-width:640px; margin:0 auto 18px; }
+  .badge { display:inline-block; background:var(--yellow); color:#1f2937; padding:6px 18px; border-radius:30px; font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:1px; }
+  .container { max-width:880px; margin:30px auto; padding:0 20px; }
+  .intro { background:var(--light); border-left:6px solid var(--accent); padding:22px; border-radius:0 10px 10px 0; margin-bottom:30px; font-size:1.05rem; }
+  h2 { font-size:1.5rem; margin:36px 0 16px; padding-bottom:8px; border-bottom:2px solid var(--light); display:flex; align-items:center; gap:12px; }
+  h2 .num { background:var(--accent); color:#fff; width:32px; height:32px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:1rem; font-weight:700; flex-shrink:0; }
+  h3 { font-size:1.15rem; color:var(--accent); margin:20px 0 8px; }
+  p { margin-bottom:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; margin-bottom:26px; }
+  .card { border:1px solid #e5e7eb; border-radius:12px; padding:22px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.04); }
+  .card h4 { font-size:1.1rem; margin-bottom:6px; }
+  .card .time { font-size:.82rem; color:var(--gray); display:block; margin-bottom:12px; }
+  .card ul { list-style:none; }
+  .card li { font-size:.92rem; margin-bottom:7px; padding-left:18px; position:relative; }
+  .card li::before { content:"▹"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .checklist { background:var(--light); border-radius:12px; padding:24px; margin-bottom:26px; }
+  .checklist h3 { margin-top:0; color:var(--dark); }
+  .checklist ul { list-style:none; columns:2; column-gap:36px; }
+  .checklist li { font-size:.95rem; margin-bottom:9px; padding-left:26px; position:relative; }
+  .checklist li::before { content:"☐"; position:absolute; left:0; color:var(--accent); font-size:1.15rem; }
+  table { width:100%; border-collapse:collapse; margin:16px 0 26px; font-size:.92rem; }
+  th,td { border:1px solid #e5e7eb; padding:11px; text-align:left; }
+  th { background:var(--light); font-weight:700; }
+  tr:nth-child(even) { background:#fafafa; }
+  .callout { border-left:6px solid var(--yellow); background:#fffbeb; padding:18px 20px; border-radius:0 10px 10px 0; margin:24px 0; }
+  .callout strong { color:#92400e; }
+  footer { text-align:center; padding:30px 20px; background:var(--dark); color:#fff; font-size:.9rem; }
+  footer .yellow { color:var(--yellow); font-weight:700; }
+  @media print { header { padding:30px 20px; } .container { margin:0 auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>How to Study JavaScript</h1>
+  <p>A complete, practical roadmap from absolute beginner to job-ready developer — with phases, checklists, projects, and resources.</p>
+  <span class="badge">Complete Study Guide</span>
+</header>
+
+<div class="container">
+
+  <div class="intro">
+    <strong>Why this guide works:</strong> JavaScript is best learned by <em>doing</em>, not just reading. This roadmap combines structured learning with daily practice, small projects, and review — the same approach used by working developers.
+  </div>
+
+  <h2><span class="num">1</span> The Roadmap at a Glance</h2>
+  <div class="grid">
+    <div class="card">
+      <h4>Phase 1 — Foundations</h4>
+      <span class="time">Weeks 1–4</span>
+      <ul>
+        <li>Variables, data types, operators</li>
+        <li>Conditionals &amp; loops</li>
+        <li>Functions &amp; scope</li>
+        <li>Arrays &amp; objects</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Phase 2 — Core Skills</h4>
+      <span class="time">Weeks 5–8</span>
+      <ul>
+        <li>DOM manipulation</li>
+        <li>Events &amp; forms</li>
+        <li>Array methods (map, filter, reduce)</li>
+        <li>Async basics &amp; fetch</
